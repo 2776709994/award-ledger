@@ -7,7 +7,7 @@
       "Which cash challenges have residency or student-only restrictions?"
     ]
   },
-  "llm_config": {"model_name": "alibaba/qwen3.8-flash"},
+  "llm_config": {"model_name": "qwen-flash"},
   "max_steps": 5,
   "cruse": {"version": 1},
   "tools": [

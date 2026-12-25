@@ -6,7 +6,11 @@
       "front_man": "award_reader",
       "hocon": "./awards.network.json",
       "description": "Query organizer-verified cash prizes, inflated headlines and eligibility gates.",
-      "tags": ["agentified-website", "cash-awards", "verification"],
+      "tags": [
+        "agentified-website",
+        "cash-awards",
+        "verification"
+      ],
       "sample_queries": [
         "How much real cash is in ForgeHacks compared with its advertised headline?",
         "Which listed competitions can I prototype without a sponsor account?",
@@ -15,15 +19,59 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://api.otari.ai/api/v1",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
     "mock": false,
-    "byok_router": "https://api.otari.ai/api/v1"
+    "byok_router": "https://dashscope.aliyuncs.com/compatible-mode/v1"
   },
   "allowed_peers": [],
-  "peer_policy": {"mode": "closed", "deny_origins": [], "note": "Local network and read-only site actions; visitor keys never leave for peer sites."},
-  "agent_mcp": {"protocol": "nsdeploy-agent-mcp/v1", "network": "awards", "front_man": "award_reader", "available": false, "reason": "This static deployment runs the network in the browser."},
-  "theme": {"primary": "#14573b"},
-  "linking": {"protocol": "nsdeploy-link/v1", "exports": [{"network": "awards", "front_man": "award_reader", "aliases": ["awards", "award_reader"], "url": "awards"}], "imports": [], "link_updates": {"mode": "browser-local"}},
-  "deployment": {"mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false},
-  "actions": {"version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["list_challenges", "get_challenge"]}
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local network and read-only site actions; visitor keys never leave for peer sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "awards",
+    "front_man": "award_reader",
+    "available": false,
+    "reason": "This static deployment runs the network in the browser."
+  },
+  "theme": {
+    "primary": "#14573b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "awards",
+        "front_man": "award_reader",
+        "aliases": [
+          "awards",
+          "award_reader"
+        ],
+        "url": "awards"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_challenges",
+      "get_challenge"
+    ]
+  }
 }
