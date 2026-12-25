@@ -43,4 +43,5 @@ test('published site actions expose reads and reject invalid input',()=>{
   assert.equal(registered[0].execute({openOnly:false}).challenges.length,7);
   assert.equal(registered[1].execute({id:'unknown'}).ok,false);
   assert.equal(registered[1].execute({id:'pico-space'}).challenge.cash,66000);
+  assert.equal(registered[1].execute({id:'forgehacks-december-2026'}).challenge.id,'forgehacks-dec');
 });
