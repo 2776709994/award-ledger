@@ -27,7 +27,18 @@ export function listChallenges({scope='all', openOnly=true, cashOnly=false}={}, 
   return {ok:true, snapshot:SNAPSHOT, challenges:matches};
 }
 
+function slug(value) {
+  return String(value||'').toLowerCase().replace(/[^a-z0-9]+/g,' ');
+}
+
 export function getChallenge(id, now=Date.now()) {
-  const item=records.find(record=>record.id===id);
-  return item ? {ok:true, snapshot:SNAPSHOT, challenge:qualify(item,now)} : {ok:false, reason:'No challenge has that ID. List the available challenges to find an ID.'};
+  let item=records.find(record=>record.id===id);
+  if (!item) {
+    const q=slug(id).trim();
+    item=records.find(record=>slug(record.title)===q)
+      || records.find(record=>q && (slug(record.id).includes(q)||q.includes(slug(record.id)) || (q.length>=8 && slug(record.title).includes(q))));
+  }
+  return item
+    ? {ok:true, snapshot:SNAPSHOT, challenge:qualify(item,now)}
+    : {ok:false, reason:'No challenge matched that ID. Call list_challenges with no arguments to get valid IDs and facts, then answer the user in the same turn.', availableIds:records.map(r=>r.id)};
 }
