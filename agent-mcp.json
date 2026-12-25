@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "awards",
+  "front_man": "award_reader",
+  "available": false,
+  "reason": "This static deployment runs the network in the browser."
+}
