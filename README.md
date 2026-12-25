@@ -39,6 +39,10 @@ node <path-to-skill>/scripts/build_network.mjs awards.hocon --manifest agent-man
 
 `verify_site.py` drives real Chrome to verify card filtering, the cash-only toggle hiding zero-cash pools, assistant runtime boot, cross-origin bridge load and 360px mobile layout without horizontal overflow.
 
+## Official partner interoperability check
+
+Verified against the live GitHub Pages deployment with the upstream `skills/agentify-website/scripts/check_partner.mjs` script from an external caller origin (`--origin https://partner.example`): all public manifest, resolved network JSON, `links.json`, bridge HTML/manifest/module and `runtime/action-bridge.js` loaded HTTP 200 with CORS headers, and the checker exited `OK` ("can be called").
+
 ## Credits and license
 
 Apache License 2.0 (see `LICENSE`). Browser runtime, build scripts and bridge templates come from Cognizant AI Lab's [`agentic-web`](https://github.com/cognizant-ai-labs/agentic-web) open-source project (Apache 2.0), used unchanged in `runtime/`. Prize facts are snapshots from public official rules linked on each card.
