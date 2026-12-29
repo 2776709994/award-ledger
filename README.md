@@ -8,10 +8,10 @@ Live site: https://2776709994.github.io/award-ledger/
 
 A Devpost directory badge labeled `$33,001 in cash` can correspond to official prize rules where first place pays **$93 cash** and second place **$0** (ForgeHacks December 2026). Another hackathon advertises `$15,000 in cash` while its prize footnotes allocate only platform/API credits (Zyrelyx). Still others have residency whitelists in section 3 that exclude mainland China while the directory's generic tag says "all countries/territories".
 
-Award Ledger publishes a snapshot of rules checked on **2026-12-25** in two forms from one source of truth:
+Award Ledger publishes a snapshot of rules checked on **2026-12-25** through **2026-12-29** (16 challenges across USD and CNY, with per-record verification dates) in two forms from one source of truth:
 
-1. A responsive card interface for humans, with filters for prototype-without-sponsor-account vs account-first, open deadlines only, and verified cash only.
-2. A browser-run agent network (`awards.network.json` built from `awards.hocon` with the official Cognizant builder) with read-only site actions (`list_challenges`, `get_challenge`) and a cross-site action bridge (`bridge/bridge-actions.js`) that lets other agentic websites query the same public facts.
+1. A responsive card interface for humans, with a currency-separated summary strip and filters for prototype-without-sponsor-account vs account-first, open deadlines only, verified cash only, headline traps only and confirmed mainland-China eligibility.
+2. A browser-run agent network (`awards.network.json` built from `awards.hocon` with the official Cognizant builder) with read-only site actions (`list_challenges`, `get_challenge`, `summarize_ledger`) and a cross-site action bridge (`bridge/bridge-actions.js`) that lets other agentic websites query the same public facts and computed totals.
 
 ## Open agentic web conformance
 

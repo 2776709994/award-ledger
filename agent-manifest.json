@@ -5,16 +5,17 @@
       "name": "awards",
       "front_man": "award_reader",
       "hocon": "./awards.network.json",
-      "description": "Query organizer-verified cash prizes, inflated headlines and eligibility gates.",
+      "description": "Query organizer-verified cash prizes, inflated headlines, currency-separated totals and eligibility gates.",
       "tags": [
         "agentified-website",
         "cash-awards",
         "verification"
       ],
       "sample_queries": [
+        "How much headline prize inflation has Award Ledger caught across USD and CNY?",
+        "Which open cash challenges are confirmed eligible for mainland China residents?",
         "How much real cash is in ForgeHacks compared with its advertised headline?",
-        "Which listed competitions can I prototype without a sponsor account?",
-        "Which cash challenges have residency or student-only restrictions?"
+        "Which listed competitions can I prototype without a sponsor account?"
       ]
     }
   ],
@@ -71,7 +72,8 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "list_challenges",
-      "get_challenge"
+      "get_challenge",
+      "summarize_ledger"
     ]
   }
 }

@@ -15,13 +15,21 @@ try:
             p.on('pageerror',lambda e:errors.append(str(e)))
             p.goto('http://127.0.0.1:8791/')
             p.wait_for_selector('article')
-            assert p.locator('article').count()==7, p.locator('article').count()
+            initial=p.locator('article').count()
+            assert initial==15, initial
+            assert p.locator('.kpi').count()==4
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
             p.locator('#cash-only').check()
-            assert p.locator('article').count()==6
-            p.locator('#scope').select_option('start-now')
-            assert p.locator('article').count()==2
+            assert p.locator('article').count()==13, p.locator('article').count()
             p.locator('#cash-only').uncheck()
+            p.locator('#traps-only').check()
+            assert p.locator('article').count()==2, p.locator('article').count()
+            p.locator('#traps-only').uncheck()
+            p.locator('#china-only').check()
+            assert p.locator('article').count()==6, p.locator('article').count()
+            p.locator('#china-only').uncheck()
+            p.locator('#scope').select_option('start-now')
+            assert p.locator('article').count()==2, p.locator('article').count()
             p.locator('#scope').select_option('all')
             p.wait_for_function("!document.getElementById('assistant-status').textContent.includes('Connecting')")
             status=p.inner_text('#assistant-status')

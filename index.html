@@ -14,21 +14,28 @@
   <main id="main">
     <section class="hero" aria-labelledby="title">
       <h1 id="title">Read the fine print.<br>Count only real cash.</h1>
-      <p>A directory badge can say “$33,001 in cash” while the official prize table pays $93. Award Ledger records verified cash, non-cash credits and eligibility gates from organizer rules — as readable cards for people and grounded tools for agents.</p>
+      <p>A directory badge can say “$33,001 in cash” while the official prize table pays $93, or advertise “¥20,000” in non-cash tokens. Award Ledger audits verified cash, credit-only traps and residency gates across USD and CNY — as readable cards for people and grounded tools for agents.</p>
     </section>
     <section class="board" aria-labelledby="board-title">
-      <div class="board-heading"><h2 id="board-title">Verified challenge ledger</h2><p>Cutoffs in Beijing time · Checked against official rules on 25 Dec 2026</p></div>
-      <form id="filters"><label>Show <select id="scope"><option value="all">All challenges</option><option value="start-now">Prototype without sponsor account</option><option value="account-needed">Account/setup needed first</option></select></label><label><input type="checkbox" id="only-open" checked> Open deadlines only</label><label><input type="checkbox" id="cash-only"> Verified cash only</label></form>
+      <div class="board-heading"><h2 id="board-title">Verified challenge ledger</h2><p>Cutoffs in Beijing time · Latest rule checks 29 Dec 2026</p></div>
+      <div id="summary" class="summary" aria-live="polite"></div>
+      <form id="filters">
+        <label>Show <select id="scope"><option value="all">All challenges</option><option value="start-now">Prototype without sponsor account</option><option value="account-needed">Account/setup needed first</option></select></label>
+        <label><input type="checkbox" id="only-open" checked> Open deadlines only</label>
+        <label><input type="checkbox" id="cash-only"> Verified cash only</label>
+        <label><input type="checkbox" id="traps-only"> Headline traps only</label>
+        <label><input type="checkbox" id="china-only"> Confirmed China-eligible</label>
+      </form>
       <p id="result-count" role="status"></p>
       <div id="cards" class="cards"></div>
     </section>
     <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
       <h2 id="assistant-heading">Ask Award Ledger</h2>
-      <p>The agent calls the same verified ledger through read-only site tools and cites official rule URLs. The default provider preset is an OpenAI-compatible Qwen endpoint (model qwen-flash). Paste any compatible API key in AI model settings, or switch to the built-in Otari / OpenRouter OAuth options. Keys stay in this browser and are sent only to the provider URL you select.</p>
+      <p>The agent calls the same verified ledger through read-only site tools (<code>list_challenges</code>, <code>get_challenge</code>, and <code>summarize_ledger</code>) and cites official rule URLs. The default provider preset is an OpenAI-compatible Qwen endpoint (model qwen-flash). Paste any compatible API key in AI model settings, or switch to the built-in Otari / OpenRouter OAuth options. Keys stay in this browser and are sent only to the provider URL you select.</p>
       <p id="assistant-status" role="status">Connecting the assistant…</p>
       <div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div><div data-ns-slot="settings"></div></div>
     </section>
   </main>
-  <footer>Static open agentic website built with the Cognizant Agentic Web browser runtime. Prize facts are organizer-sourced snapshots dated 2026-12-25; always confirm live eligibility and rules before entering.</footer>
+  <footer>Static open agentic website built with the Cognizant Agentic Web browser runtime. Prize facts are organizer-sourced snapshots (latest checks 2026-12-29; per-card dates shown). Always confirm live eligibility and rules before entering.</footer>
 </body>
 </html>
